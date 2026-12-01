@@ -691,3 +691,100 @@ body:has(.full-home-lightbox[open]) { overflow: hidden; }
 .case-back-to-top:hover { transform: translateY(-3px); background: var(--moss); }
 .case-back-to-top:focus-visible { outline: 2px solid var(--moss); outline-offset: 4px; }
 .case-back-to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.case-hipromed .case-meta-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.opportunity-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.opportunity-copy .case-heading {
+  margin-bottom: 16px;
+}
+
+.hipromed-opportunity-visual {
+  width: 100%;
+  max-width: 960px;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.hipromed-opportunity-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .opportunity-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hipromed-opportunity-visual {
+    max-width: none;
+  }
+}
+
+.case-hipromed .case-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-hipromed .case-meta-item .case-result-number {
+  display: block;
+  font-family: var(--font-heading, 'Poppins', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  color: var(--deep-moss-green);
+}
+
+@media (max-width: 600px) {
+  .case-hipromed .case-meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-hipromed .case-meta-item {
+    border-right: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  .case-hipromed .case-meta-item:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .case-hipromed .case-results-grid > .case-result-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 0 16px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .case-hipromed .case-results-grid > .case-result-card:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .case-hipromed .case-results-grid > .case-result-card .case-result-number {
+    flex: 0 0 82px;
+    margin: 0;
+    font-size: clamp(1.75rem, 8vw, 2.4rem);
+  }
+
+  .case-hipromed .case-results-grid > .case-result-card p {
+    flex: 1;
+    margin: 0;
+  }
+}
